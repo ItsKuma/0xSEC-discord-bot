@@ -1,0 +1,22 @@
+name: testy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # node:sqlite działa bez flagi dopiero od 22.13
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      # Sprawdza, że pliki z discord.js dają się wczytać i że komendy się budują
+      - run: npm run smoke

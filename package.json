@@ -1,0 +1,29 @@
+{
+  "name": "bot-kolo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot Discord Koła Naukowego Cyberbezpieczeństwa 0xSEC - weryfikacja studentów Uniwersytetu Morskiego w Gdyni",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "smoke": "tsx scripts/smoke-discord.ts",
+    "mail:test": "tsx --env-file=.env scripts/send-test-mail.ts",
+    "mail:preview": "tsx scripts/mail-preview.ts",
+    "start": "tsx --env-file=.env src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/nodemailer": "^7",
+    "typescript": "^6"
+  },
+  "dependencies": {
+    "discord.js": "^14.25.0",
+    "nodemailer": "^10.6.3",
+    "tsx": "^4"
+  }
+}

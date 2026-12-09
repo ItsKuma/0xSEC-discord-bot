@@ -1,0 +1,15 @@
+node_modules/
+
+# Sekrety i dane - nigdy do repozytorium
+.env
+*.sqlite
+*.sqlite-journal
+
+# Pliki robocze
+preview/
+# Katalog projektowy szablonu maila (gotowe pliki są w assets/mail)
+0xSEC-mail-weryfikacja/
+
+docs/
+RODO.md
+NOTICE.md

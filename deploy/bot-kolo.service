@@ -1,0 +1,47 @@
+# Jednostka systemd dla bota. Instrukcja krok po kroku: docs/wdrozenie.md
+#
+#   sudo cp deploy/bot-kolo.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now bot-kolo
+#
+# Ścieżki i nazwę użytkownika dostosuj do serwera.
+
+[Unit]
+Description=Bot Discord Kola Naukowego 0xSEC
+Documentation=https://github.com/ORGANIZACJA/REPOZYTORIUM
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=botkolo
+Group=botkolo
+WorkingDirectory=/opt/bot-kolo
+
+# Plik .env czyta tsx z WorkingDirectory, dlatego nie ma tu EnvironmentFile.
+# Jeśli npm leży gdzie indziej, sprawdź: which npm
+ExecStart=/usr/bin/env npm start
+
+# Po każdym nieczystym zatrzymaniu wyślij zgłoszenie webhookiem. Bot sam zgłasza błędy,
+# póki żyje; to łapie przypadki, w których nie zdążył nic powiedzieć (OOM, kill -9).
+ExecStopPost=/opt/bot-kolo/deploy/zglos-awarie.sh /opt/bot-kolo/.env %n
+
+Restart=always
+RestartSec=10s
+# Przy zapętlonych awariach (np. zły token) nie restartuj w nieskończoność co 10 s
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+# Minimalne utwardzenie. ReadWritePaths musi obejmować katalog z bazą.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/bot-kolo
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=bot-kolo
+
+[Install]
+WantedBy=multi-user.target

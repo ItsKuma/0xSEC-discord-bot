@@ -87,5 +87,4 @@ tests/                         testy jednostkowe
 
 Kod i dokumentacja: **MIT**, patrz [LICENSE](LICENSE).
 
-Licencja nie obejmuje logotypów UMG, Wydziału Informatyki i koła ani nazw własnych - to znaki,
-których autorzy kodu nie mogą nikomu przekazać.
+Licencja nie obejmuje logotypów UMG, Wydziału Informatyki i koła ani nazw własnych.
